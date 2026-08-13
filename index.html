@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sorry Card from Kaku 🥺❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Canvas Confetti Library for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="bg-decorations" id="bgDecorations"></div>
+
+    <!-- Music / Sound Controls -->
+    <div class="sound-control-wrapper">
+        <button id="soundToggle" class="sound-btn" title="Toggle cute background music & sounds" aria-label="Toggle sound">
+            <span class="sound-icon" id="soundIcon">🔇</span>
+            <span class="sound-text">Music</span>
+            <span class="sound-waves">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+        <button id="customizeBtn" class="action-top-btn" title="Customize Names & Message" aria-label="Customize card">
+            ✏️ Customize
+        </button>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-stage">
+        
+        <!-- STEP 0: ENVELOPE OPENING VIEW -->
+        <section id="envelopeScene" class="scene active-scene envelope-scene">
+            <div class="envelope-instruction">
+                <span class="sparkle-text">✨ Special Apology Delivery ✨</span>
+                <h1 class="envelope-title">Sorry Card from <span class="sender-highlight">Kaku</span> 💌</h1>
+                <p class="envelope-subtitle">For <span class="recipient-name-display">Nanu</span></p>
+            </div>
+
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+                    
+                    <!-- Letter inside envelope that peeks and slides out -->
+                    <div class="envelope-letter-peek" id="letterPeek">
+                        <div class="letter-preview-content">
+                            <span class="peek-emoji">🥺</span>
+                            <p>A message from Kaku...</p>
+                        </div>
+                    </div>
+
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    
+                    <!-- Wax Seal Button -->
+                    <button class="wax-seal" id="waxSealBtn" aria-label="Open envelope">
+                        <div class="seal-heart">❤️</div>
+                        <span class="seal-prompt">Tap to Open</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="tap-hint">👆 Tap the heart seal to open your letter!</p>
+        </section>
+
+
+        <!-- INTERACTIVE CARD CONTAINER (REVEALED AFTER ENVELOPE OPENS) -->
+        <section id="cardScene" class="scene card-scene hidden">
+            
+            <div class="apology-card" id="apologyCard">
+                <!-- Card Header with Progress Indicators -->
+                <div class="card-header">
+                    <div class="progress-bar-container">
+                        <div class="progress-step active" data-step="1"></div>
+                        <div class="progress-step" data-step="2"></div>
+                        <div class="progress-step" data-step="3"></div>
+                        <div class="progress-step" data-step="4"></div>
+                    </div>
+                    <div class="badge-tag">💌 Special Delivery</div>
+                </div>
+
+                <!-- SLIDE 1: THE APOLOGY -->
+                <div class="card-slide active-slide" id="slide1">
+                    <div class="mascot-container">
+                        <div class="mascot crying-mascot">
+                            <div class="bear-head">
+                                <div class="ear left-ear"><div class="inner-ear"></div></div>
+                                <div class="ear right-ear"><div class="inner-ear"></div></div>
+                                <div class="face">
+                                    <div class="eyebrows">
+                                        <span class="eyebrow left"></span>
+                                        <span class="eyebrow right"></span>
+                                    </div>
+                                    <div class="eyes">
+                                        <div class="eye left-eye sad-eye">
+                                            <div class="tear tear-left"></div>
+                                        </div>
+                                        <div class="eye right-eye sad-eye">
+                                            <div class="tear tear-right"></div>
+                                        </div>
+                                    </div>
+                                    <div class="blush left-blush"></div>
+                                    <div class="blush right-blush"></div>
+                                    <div class="muzzle">
+                                        <div class="nose"></div>
+                                        <div class="mouth sad-mouth"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bear-body">
+                                <div class="paws holding-heart">
+                                    <span class="mini-broken-heart">💔</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-content">
+                        <h2 class="slide-title">Dear <span class="recipient-name-display">Nanu</span>,</h2>
+                        <p class="apology-text" id="apologyTextDisplay">
+                            I am truly, deeply sorry for hurting you. 🥺 I never ever wanted to make you sad or upset. My heart feels so heavy knowing I caused you pain. 💔
+                        </p>
+                    </div>
+
+                    <div class="card-actions">
+                        <button class="btn btn-primary next-slide-btn" data-next="2">
+                            <span>Next Reason 👉</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- SLIDE 2: MY PROMISES & SWEET NOTES -->
+                <div class="card-slide" id="slide2">
+                    <div class="mascot-container">
+                        <div class="mascot pleading-mascot">
+                            <div class="bear-head pleading-tilt">
+                                <div class="ear left-ear"><div class="inner-ear"></div></div>
+                                <div class="ear right-ear"><div class="inner-ear"></div></div>
+                                <div class="face">
+                                    <div class="eyes">
+                                        <div class="eye left-eye puppy-eye">
+                                            <div class="sparkle"></div>
+                                        </div>
+                                        <div class="eye right-eye puppy-eye">
+                                            <div class="sparkle"></div>
+                                        </div>
+                                    </div>
+                                    <div class="blush left-blush"></div>
+                                    <div class="blush right-blush"></div>
+                                    <div class="muzzle">
+                                        <div class="nose"></div>
+                                        <div class="mouth open-plead-mouth"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bear-body">
+                                <div class="paws pray-paws">
+                                    <span>🙏</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-content">
+                        <h2 class="slide-title">My Promises To You 🤞✨</h2>
+                        <div class="promises-grid">
+                            <div class="promise-card">
+                                <span class="promise-icon">👂</span>
+                                <p>I will always listen to you more carefully.</p>
+                            </div>
+                            <div class="promise-card">
+                                <span class="promise-icon">🍫</span>
+                                <p>Unlimited chocolates, snacks & ice cream on me!</p>
+                            </div>
+                            <div class="promise-card">
+                                <span class="promise-icon">🤗</span>
+                                <p>Warmest hugs whenever you feel down.</p>
+                            </div>
+                            <div class="promise-card">
+                                <span class="promise-icon">❤️</span>
+                                <p>I will never take your sweet smile for granted.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-actions two-btn-action">
+                        <button class="btn btn-secondary prev-slide-btn" data-prev="1">👈 Back</button>
+                        <button class="btn btn-primary next-slide-btn" data-next="3">
+                            <span>One Last Question... 👉</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- SLIDE 3: THE FORGIVE ME DECISION (RUNAWAY NO BUTTON) -->
+                <div class="card-slide" id="slide3">
+                    <div class="mascot-container">
+                        <div class="mascot begging-mascot">
+                            <div class="bear-head begging-bounce">
+                                <div class="ear left-ear"><div class="inner-ear"></div></div>
+                                <div class="ear right-ear"><div class="inner-ear"></div></div>
+                                <div class="face">
+                                    <div class="eyes">
+                                        <div class="eye left-eye shy-eye"></div>
+                                        <div class="eye right-eye shy-eye"></div>
+                                    </div>
+                                    <div class="blush left-blush deep-blush"></div>
+                                    <div class="blush right-blush deep-blush"></div>
+                                    <div class="muzzle">
+                                        <div class="nose"></div>
+                                        <div class="mouth cute-smile-mouth"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bear-body">
+                                <div class="paws heart-hands">
+                                    <span class="glowing-heart">💖</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-content text-center">
+                        <h2 class="question-title">Will you please forgive me? 🥺👉👈</h2>
+                        <p class="question-subtitle" id="dodgeSubtitle">Please say yes! Look how much I care! 😭❤️</p>
+                    </div>
+
+                    <!-- RUNAWAY ARENA -->
+                    <div class="decision-arena" id="decisionArena">
+                        <button class="btn btn-yes" id="yesBtn">
+                            <span class="btn-icon">❤️</span>
+                            <span class="btn-text">Yes, I forgive you!</span>
+                        </button>
+
+                        <button class="btn btn-no" id="noBtn">
+                            <span class="no-text" id="noBtnText">No 😤</span>
+                        </button>
+                    </div>
+                    
+                    <p class="dodge-counter-text" id="dodgeHintText">Tip: "No" is not really an option... 😉</p>
+                </div>
+
+
+                <!-- SLIDE 4: CELEBRATION / FORGIVENESS ACCEPTED -->
+                <div class="card-slide" id="slide4">
+                    <div class="mascot-container">
+                        <div class="mascot happy-mascot">
+                            <div class="happy-hearts-cluster">
+                                <span class="float-h h1">💖</span>
+                                <span class="float-h h2">✨</span>
+                                <span class="float-h h3">💕</span>
+                            </div>
+                            <div class="bear-head happy-jump">
+                                <div class="ear left-ear"><div class="inner-ear"></div></div>
+                                <div class="ear right-ear"><div class="inner-ear"></div></div>
+                                <div class="face">
+                                    <div class="eyes">
+                                        <div class="eye left-eye joyful-eye"></div>
+                                        <div class="eye right-eye joyful-eye"></div>
+                                    </div>
+                                    <div class="blush left-blush"></div>
+                                    <div class="blush right-blush"></div>
+                                    <div class="muzzle">
+                                        <div class="nose"></div>
+                                        <div class="mouth big-smile-mouth"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bear-body">
+                                <div class="paws happy-arms">
+                                    <span>💐</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-content text-center">
+                        <div class="celebration-badge">🎉 YAAAYYY! 🎉</div>
+                        <h2 class="celebration-title">Thank You For Forgiving Me! 🥰</h2>
+                        <p class="celebration-text" id="celebrationTextDisplay">
+                            You are literally the best person in the whole universe! 💖 I promise to make you smile every single day and love you more than ever! 🌟
+                        </p>
+                        <div class="signature-box">
+                            <span class="sig-label">Forever & Always,</span>
+                            <span class="sig-name" id="senderNameDisplay">Kaku ❤️</span>
+                        </div>
+                    </div>
+
+                    <div class="celebration-actions">
+                        <button class="btn btn-celebrate" id="burstConfettiBtn">
+                            <span>🎊 Burst More Hearts & Confetti!</span>
+                        </button>
+                        
+                        <div class="share-row">
+                            <button class="btn btn-outline" id="shareCardBtn">
+                                <span>📲 Share Apology Link</span>
+                            </button>
+                            <button class="btn btn-outline" id="restartBtn">
+                                <span>🔄 Read Again</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CUSTOMIZATION MODAL -->
+    <div class="modal-overlay" id="customizeModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>✍️ Customize Apology Card</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            
+            <form id="customizeForm" class="modal-form">
+                <div class="form-group">
+                    <label for="recipientInput">Recipient's Name / Pet Name (To):</label>
+                    <input type="text" id="recipientInput" placeholder="e.g. Nanu / Sweetheart / Priya" maxlength="30" value="Nanu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senderInput">Your Name (From):</label>
+                    <input type="text" id="senderInput" placeholder="e.g. Kaku / Rahul" maxlength="30" value="Kaku" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageInput">Custom Apology Message:</label>
+                    <textarea id="messageInput" rows="3" placeholder="Write your heartfelt message here...">I am truly, deeply sorry for hurting you. 🥺 I never ever wanted to make you sad or upset. My heart feels so heavy knowing I caused you pain. 💔</textarea>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary btn-block">Save & Generate Link 💌</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toast">
+        <span class="toast-icon">✨</span>
+        <span class="toast-message" id="toastMessage">Link copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
